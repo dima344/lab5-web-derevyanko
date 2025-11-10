@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дерев'янко Дмитро | ІН-31/2</title>
+  <meta name="description" content="Персональна сторінка Дерев'янка Дмитра — студент ІН-31/2" />
+
+  <style>
+    /* Базові стилі */
+    :root{
+      --bg:#f5f6fa; --card:#ffffff; --accent:#0aa3ff; --accent-dark:#007bb3;
+      --muted:#7b7f87; --text:#222;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Хедер */
+    header{
+      background: linear-gradient(135deg,#0aa3ff 0%, #2ed0a3 100%);
+      color:#fff;
+      padding:32px 16px;
+      text-align:center;
+    }
+    header .wrap{
+      max-width:980px;
+      margin:0 auto;
+    }
+    .profile-row{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .avatar{
+      width:130px;
+      height:130px;
+      border-radius:50%;
+      border:4px solid rgba(255,255,255,0.25);
+      object-fit:cover;
+      background:#fff;
+    }
+    header h1{margin:0;font-size:1.8rem;letter-spacing:0.2px}
+    header p{margin:6px 0 0;color:rgba(255,255,255,0.95)}
+
+    /* Навігація (верхня панель коротко) */
+    .topbar{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      padding:10px 16px;
+      background:transparent;
+      margin-top:12px;
+    }
+    .btn{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      text-decoration:none;
+    }
+    .btn-outline{
+      background:rgba(255,255,255,0.12);
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .btn-solid{
+      background:#fff;
+      color:var(--accent-dark);
+    }
+
+    /* Головний контейнер */
+    main{
+      max-width:920px;
+      margin:28px auto;
+      padding:0 16px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 8px 20px rgba(20,20,30,0.06);
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+    section{padding:22px}
+
+    h2{color:var(--accent-dark);margin:0 0 10px;font-size:1.2rem}
+    p{color:var(--muted);line-height:1.6}
+
+    /* Фото подорожі */
+    .travel-photo{display:flex;justify-content:center;padding:10px 22px 24px}
+    .travel-photo img{
+      width:100%;
+      max-width:820px;
+      border-radius:10px;
+      display:block;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    /* Контакти */
+    .contacts-list{display:flex;flex-direction:column;gap:8px}
+    .contacts-list a{color:var(--accent-dark);text-decoration:none;font-weight:600}
+
+    /* Footer */
+    footer{
+      max-width:920px;
+      margin:18px auto 48px;
+      text-align:center;color:var(--muted);
+    }
+
+    /* Модальні форми */
+    .overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;
+      align-items:center;justify-content:center;padding:20px;z-index:60;
+    }
+    .overlay.active{display:flex}
+    .modal{
+      width:100%;
+      max-width:520px;
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.25);
+      overflow:hidden;
+    }
+    .modal-header{
+      display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #eef1f4;
+    }
+    .modal-header h3{margin:0;font-size:1.05rem}
+    .close-btn{background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted)}
+    .modal-body{padding:18px 20px}
+    .form-row{display:flex;gap:10px}
+    .form-group{margin-bottom:12px;flex:1}
+    label{display:block;margin-bottom:6px;font-size:0.9rem;color:#444}
+    input[type="text"], input[type="email"], input[type="password"], input[type="date"], select, textarea{
+      width:100%;padding:10px 12px;border-radius:8px;border:1px solid #e3e7ea;font-size:0.95rem;
+      background:#fbfcfd;
+    }
+    textarea{min-height:90px;resize:vertical}
+    .form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+    .btn-primary{background:var(--accent);color:#fff;border-radius:8px;padding:10px 14px;border:none;cursor:pointer}
+    .btn-ghost{background:transparent;border:1px solid #d7dbe0;color:var(--text);padding:10px 12px;border-radius:8px}
+
+    .helper{font-size:0.85rem;color:#666;margin-top:8px}
+
+    /* Показ помилок */
+    .error{border-color:#e05a63;background:#fff7f7}
+    .error-text{color:#c43b3b;font-size:0.85rem;margin-top:6px}
+
+    /* Перемикання між формами */
+    .switch-link{background:none;border:0;color:var(--accent-dark);cursor:pointer;font-weight:700}
+
+    /* Мобільна адаптація */
+    @media (max-width:640px){
+      header{padding:22px 14px}
+      .profile-row{gap:12px}
+      .avatar{width:100px;height:100px}
+      .modal{max-width:92%}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="profile-row">
+        <img src="АВАТАРКА.jpg" alt="Аватарка Дерев'янка Дмитра" class="avatar" />
+        <div>
+          <h1>Дерев'янко Дмитро</h1>
+          <p>Студент групи ІН-31/2 — факультет ЕЛІТ</p>
+          <div class="topbar" style="justify-content:center;">
+            <button class="btn btn-outline" data-action="open-auth">Увійти</button>
+            <button class="btn btn-solid" data-action="open-register">Зареєструватися</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <section>
+        <h2>Про мене</h2>
+        <p>
+          Доброго дня! Я — Дмитро, студент Сумського державного університету. Займаюсь веброзробкою, вивчаю фронтенд-технології,
+          а також захоплююсь фотографією й подорожами. Цей невеликий сайт — демонстрація навичок у створенні семантичних сторінок та форм.
+        </p>
+      </section>
+
+      <section>
+        <h2>Мої захоплення</h2>
+        <p>
+          Подорожі, програмування та спорт — мої основні зацікавлення. В дорозі я люблю фотографувати архітектуру та локальні
+          пейзажі, що надихає на нові проєкти.
+        </p>
+        <div class="travel-photo">
+          <img src="ЕЙФЕЛЕВА ВЕЖА.jpg" alt="Ейфелева вежа — фото з подорожі" />
+        </div>
+      </section>
+
+      <section>
+        <h2>Контакти</h2>
+        <div class="contacts-list">
+          <div><strong>Телефон:</strong> <a href="tel:+380987112915">+380 98 711 2915</a></div>
+          <div><strong>Електронна пошта:</strong> <a href="mailto:dmytro@example.com">dmytro@example.com</a></div>
+          <div><strong>Група:</strong> ІН-31/2</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="card" style="max-width:920px;margin:0 auto;padding:14px 18px;">
+      <small>© 2025 Дерев'янко Дмитро — особиста сторінка для лабораторних робіт.</small>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНІ ВІКНА -->
+  <!-- Оверлей для модалок -->
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <!-- Авторизація -->
+    <div id="modal-auth" class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" style="display:none;">
+      <div class="modal-header">
+        <h3 id="auth-title">Вхід</h3>
+        <button class="close-btn" data-action="close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="login-email">Електронна пошта</label>
+            <input type="email" id="login-email" name="email" required placeholder="email@domain.com" />
+            <div class="error-text" id="login-email-error" style="display:none"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-pass">Пароль</label>
+            <input type="password" id="login-pass" name="password" required placeholder="Ваш пароль" minlength="6" />
+            <div class="error-text" id="login-pass-error" style="display:none"></div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+            <input type="checkbox" id="remember-me" name="remember" />
+            <label for="remember-me" style="margin:0">Запам'ятати мене</label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-ghost" data-action="switch-to-register">Реєстрація</button>
+            <button type="submit" class="btn-primary">Увійти</button>
+          </div>
+          <p class="helper">Тестовий вхід — форма не відправляє дані на сервер (локальна валідація).</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Реєстрація -->
+    <div id="modal-register" class="modal" role="dialog" aria-modal="true" aria-labelledby="reg-title" style="display:none;">
+      <div class="modal-header">
+        <h3 id="reg-title">Реєстрація</h3>
+        <button class="close-btn" data-action="close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-name">Ім'я та прізвище</label>
+              <input type="text" id="reg-name" name="name" required placeholder="Дерев'янко Дмитро" />
+              <div class="error-text" id="reg-name-error" style="display:none"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-email">Електронна пошта</label>
+              <input type="email" id="reg-email" name="email" required placeholder="email@domain.com" />
+              <div class="error-text" id="reg-email-error" style="display:none"></div>
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Телефон</label>
+              <input type="text" id="reg-phone" name="phone" required placeholder="+380XXXXXXXXX" value="+380987112915" />
+              <div class="error-text" id="reg-phone-error" style="display:none"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-pass">Пароль</label>
+              <input type="password" id="reg-pass" name="password" required minlength="6" placeholder="Мінімум 6 символів" />
+              <div class="error-text" id="reg-pass-error" style="display:none"></div>
+            </div>
+            <div class="form-group">
+              <label for="reg-pass2">Підтвердження пароля</label>
+              <input type="password" id="reg-pass2" name="password2" required minlength="6" placeholder="Повторіть пароль" />
+              <div class="error-text" id="reg-pass2-error" style="display:none"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-birth">Дата народження</label>
+              <input type="date" id="reg-birth" name="birth" />
+            </div>
+            <div class="form-group">
+              <label for="reg-country">Країна</label>
+              <select id="reg-country" name="country">
+                <option value="">Оберіть країну</option>
+                <option value="ua" selected>Україна</option>
+                <option value="pl">Польща</option>
+                <option value="de">Німеччина</option>
+                <option value="fr">Франція</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-bio">Про себе</label>
+            <textarea id="reg-bio" name="bio" placeholder="Коротко про себе..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center">
+            <input type="checkbox" id="terms" required />
+            <label for="terms" style="margin:0">Я погоджуюсь з умовами використання</label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-ghost" data-action="switch-to-login">Увійти</button>
+            <button type="submit" class="btn-primary">Зареєструватися</button>
+          </div>
+
+          <p class="helper">Реєстрація — приклад локальної форми. Вона не відсилається на сервер у цьому демо.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Елементи
+    const overlay = document.getElementById('overlay');
+    const modalAuth = document.getElementById('modal-auth');
+    const modalRegister = document.getElementById('modal-register');
+
+    // Кнопки запуску
+    document.querySelectorAll('[data-action="open-auth"]').forEach(b => {
+      b.addEventListener('click', () => openModal('auth'));
+    });
+    document.querySelectorAll('[data-action="open-register"]').forEach(b => {
+      b.addEventListener('click', () => openModal('register'));
+    });
+
+    // Кнопки закриття та перемикання
+    document.querySelectorAll('[data-action="close"]').forEach(b => {
+      b.addEventListener('click', closeAll);
+    });
+    document.querySelectorAll('[data-action="switch-to-register"]').forEach(b => {
+      b.addEventListener('click', () => { openModal('register'); });
+    });
+    document.querySelectorAll('[data-action="switch-to-login"]').forEach(b => {
+      b.addEventListener('click', () => { openModal('auth'); });
+    });
+
+    // Відкриття модалки
+    function openModal(which){
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden','false');
+      if(which==='auth'){
+        modalRegister.style.display='none';
+        modalAuth.style.display='block';
+        modalAuth.focus();
+      } else {
+        modalAuth.style.display='none';
+        modalRegister.style.display='block';
+        modalRegister.focus();
+      }
+      // закрити при кліку на оверлей поза модалкою
+      overlay.addEventListener('click', overlayClick);
+      document.addEventListener('keydown', escHandler);
+    }
+
+    function overlayClick(e){
+      if(e.target === overlay) closeAll();
+    }
+    function escHandler(e){
+      if(e.key === 'Escape') closeAll();
+    }
+
+    function closeAll(){
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden','true');
+      modalAuth.style.display='none';
+      modalRegister.style.display='none';
+      overlay.removeEventListener('click', overlayClick);
+      document.removeEventListener('keydown', escHandler);
+      clearFormErrors();
+    }
+
+    // --- ВАЛІДАЦІЯ ФОРМ ---
+    function showError(el, msg){
+      el.classList.add('error');
+      const err = document.getElementById(el.id + '-error');
+      if(err){ err.textContent = msg; err.style.display = 'block'; }
+    }
+    function clearError(el){
+      el.classList.remove('error');
+      const err = document.getElementById(el.id + '-error');
+      if(err){ err.textContent = ''; err.style.display = 'none'; }
+    }
+    function clearFormErrors(){
+      document.querySelectorAll('.error').forEach(e => e.classList.remove('error'));
+      document.querySelectorAll('.error-text').forEach(t => { t.textContent=''; t.style.display='none'; });
+    }
+
+    // Логін
+    const loginForm = document.getElementById('loginForm');
+    loginForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      clearFormErrors();
+      const email = document.getElementById('login-email');
+      const pass = document.getElementById('login-pass');
+      let ok = true;
+      if(!email.value || !/^\S+@\S+\.\S+$/.test(email.value)){ showError(email,'Введіть коректну email адресу'); ok=false; }
+      if(!pass.value || pass.value.length < 6){ showError(pass,'Пароль має містити мінімум 6 символів'); ok=false; }
+      if(!ok) return;
+      // Імітація успішного входу
+      alert('Ви успішно увійшли (демо).');
+      loginForm.reset();
+      closeAll();
+    });
+
+    // Реєстрація
+    const regForm = document.getElementById('registerForm');
+    regForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      clearFormErrors();
+      const name = document.getElementById('reg-name');
+      const email = document.getElementById('reg-email');
+      const phone = document.getElementById('reg-phone');
+      const pass = document.getElementById('reg-pass');
+      const pass2 = document.getElementById('reg-pass2');
+      const terms = document.getElementById('terms');
+
+      let ok=true;
+      if(!name.value.trim()){ showError(name,'Вкажіть ім\'я'); ok=false; }
+      if(!email.value || !/^\S+@\S+\.\S+$/.test(email.value)){ showError(email,'Невірний email'); ok=false; }
+      if(!/^\+?\d{9,15}$/.test(phone.value.replace(/[\s()-]/g,''))){ showError(phone,'Невірний формат телефону'); ok=false; }
+      if(!pass.value || pass.value.length < 6){ showError(pass,'Пароль занадто короткий'); ok=false; }
+      if(pass.value !== pass2.value){ showError(pass2,'Паролі не співпадають'); ok=false; }
+      if(!terms.checked){ alert('Потрібно погодитися з умовами використання'); ok=false; }
+      if(!ok) return;
+
+      // Демонстраційна реєстрація — локально
+      alert('Реєстрація пройшла успішно (демо).');
+      regForm.reset();
+      closeAll();
+    });
+
+    // Просте покращення UX: очистка помилки при вводі
+    document.querySelectorAll('input, textarea, select').forEach(inp=>{
+      inp.addEventListener('input', ()=> clearError(inp));
+    });
+
+    // Закриваємо форми при переході по посиланнях з хеша
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          const t = document.querySelector(href);
+          if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+                  

@@ -1,0 +1,286 @@
+/* Базові стилі */
+:root {
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --accent: #0aa3ff;
+  --accent-dark: #007bb3;
+  --muted: #7b7f87;
+  --text: #222;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Хедер */
+header {
+  background: linear-gradient(135deg, #0aa3ff 0%, #2ed0a3 100%);
+  color: #fff;
+  padding: 32px 16px;
+  text-align: center;
+}
+header .wrap {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.profile-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  object-fit: cover;
+  background: #fff;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: 0.2px;
+}
+header p {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Навігація */
+.topbar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: transparent;
+  margin-top: 12px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-solid {
+  background: #fff;
+  color: var(--accent-dark);
+}
+
+/* Головний контейнер */
+main {
+  max-width: 920px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(20, 20, 30, 0.06);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+section {
+  padding: 22px;
+}
+
+h2 {
+  color: var(--accent-dark);
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Фото подорожі */
+.travel-photo {
+  display: flex;
+  justify-content: center;
+  padding: 10px 22px 24px;
+}
+.travel-photo img {
+  width: 100%;
+  max-width: 820px;
+  border-radius: 10px;
+  display: block;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Контакти */
+.contacts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.contacts-list a {
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  max-width: 920px;
+  margin: 18px auto 48px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Модальні форми */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+.overlay.active {
+  display: flex;
+}
+.modal {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eef1f4;
+}
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.close-btn {
+  background: none;
+  border: 0;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.modal-body {
+  padding: 18px 20px;
+}
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+.form-group {
+  margin-bottom: 12px;
+  flex: 1;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #444;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e3e7ea;
+  font-size: 0.95rem;
+  background: #fbfcfd;
+}
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 14px;
+  border: none;
+  cursor: pointer;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #d7dbe0;
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.helper {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* Показ помилок */
+.error {
+  border-color: #e05a63;
+  background: #fff7f7;
+}
+.error-text {
+  color: #c43b3b;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* Перемикання між формами */
+.switch-link {
+  background: none;
+  border: 0;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Мобільна адаптація */
+@media (max-width: 640px) {
+  header {
+    padding: 22px 14px;
+  }
+  .profile-row {
+    gap: 12px;
+  }
+  .avatar {
+    width: 100px;
+    height: 100px;
+  }
+  .modal {
+    max-width: 92%;
+  }
+}
